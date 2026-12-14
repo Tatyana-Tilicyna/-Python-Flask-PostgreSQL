@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Schedule — Планировщик учебного дня</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">S</div>
+                <div>
+                    <h1>StudyPlan</h1>
+                    <span>Планировщик учебного дня</span>
+                </div>
+            </div>
+
+            <section class="sidebar-section">
+                <h2>Календарь</h2>
+                <div class="calendar-header">
+                    <button id="prevMonth" type="button">‹</button>
+                    <strong id="calendarMonth">Декабрь 2026</strong>
+                    <button id="nextMonth" type="button">›</button>
+                </div>
+                <div class="calendar-weekdays">
+                    <span>Пн</span><span>Вт</span><span>Ср</span>
+                    <span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+                </div>
+                <div class="calendar-days" id="calendarDays"></div>
+            </section>
+
+            <section class="sidebar-section statistics">
+                <h2>Статистика за день</h2>
+                <div class="stat-item">
+                    <span>Всего занятий</span>
+                    <strong id="totalClasses">0</strong>
+                </div>
+                <div class="stat-item">
+                    <span>Выполнено</span>
+                    <strong id="completedClasses">0</strong>
+                </div>
+                <div class="stat-item">
+                    <span>Предстоит</span>
+                    <strong id="upcomingClasses">0</strong>
+                </div>
+                <div class="stat-item">
+                    <span>Общая нагрузка</span>
+                    <strong id="totalDuration">0 ч 0 мин</strong>
+                </div>
+            </section>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <span class="eyebrow">ВАШ УЧЕБНЫЙ ДЕНЬ</span>
+                    <h2>Моё расписание</h2>
+                    <p id="selectedDateText">Выберите дату</p>
+                </div>
+                <button class="primary-button" id="addClassButton" type="button">
+                    <span>＋</span> Добавить занятие
+                </button>
+            </header>
+
+            <section class="schedule-panel">
+                <div class="schedule-toolbar">
+                    <h3>Расписание</h3>
+                    <div class="filters">
+                        <select id="statusFilter">
+                            <option value="">Все статусы</option>
+                            <option value="Предстоит">Предстоит</option>
+                            <option value="Выполнено">Выполнено</option>
+                        </select>
+                        <select id="subjectFilter">
+                            <option value="">Все предметы</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="scheduleList" class="schedule-list">
+                    <div class="empty-state">
+                        <div class="empty-icon">▦</div>
+                        <h3>Загрузка расписания</h3>
+                        <p>Подождите немного...</p>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="footer">
+                StudyPlan · Планировщик учебного дня
+            </footer>
+        </main>
+    </div>
+
+    <div class="modal hidden" id="classModal">
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <span class="eyebrow">УПРАВЛЕНИЕ РАСПИСАНИЕМ</span>
+                    <h2 id="modalTitle">Добавить занятие</h2>
+                </div>
+                <button class="close-button" id="closeModal" type="button">×</button>
+            </div>
+
+            <form id="classForm">
+                <input type="hidden" id="classId">
+
+                <label for="classTitle">Название занятия *</label>
+                <input id="classTitle" type="text" placeholder="Например, Лекция по математике" required>
+
+                <div class="form-row">
+                    <div>
+                        <label for="subjectId">Предмет</label>
+                        <select id="subjectId">
+                            <option value="">Выберите предмет</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="teacherId">Преподаватель</label>
+                        <select id="teacherId">
+                            <option value="">Выберите преподавателя</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label for="classDate">Дата *</label>
+                <input id="classDate" type="date" required>
+
+                <div class="form-row">
+                    <div>
+                        <label for="startTime">Начало *</label>
+                        <input id="startTime" type="time" required>
+                    </div>
+                    <div>
+                        <label for="endTime">Окончание *</label>
+                        <input id="endTime" type="time" required>
+                    </div>
+                </div>
+
+                <label for="classroom">Аудитория</label>
+                <input id="classroom" type="text" placeholder="Например, 205">
+
+                <label for="description">Описание</label>
+                <textarea id="description" rows="3" placeholder="Дополнительная информация"></textarea>
+
+                <div class="modal-actions">
+                    <button class="secondary-button" id="cancelModal" type="button">Отмена</button>
+                    <button class="primary-button" type="submit" id="saveClassButton">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+</body>
+</html>
