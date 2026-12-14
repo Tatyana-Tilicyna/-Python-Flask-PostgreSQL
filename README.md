@@ -42,7 +42,7 @@ lab12/
 │   │   └── teachers.py
 │   ├── app.py
 │   ├── database.py
-│   ├── .env
+│   ├── .env.example
 │   └── requirements.txt
 │
 ├── public/
